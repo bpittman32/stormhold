@@ -104,6 +104,7 @@ function setMap(w,seed){
 }
 
 /* ---------- vehicles, parts, gear, paint ---------- */
+const VERSION='1.1';
 const ECON=1.2;
 const PAINTS=[['RED',['#e2462c','#a82e1b','#f06a4e','#3b1710']],['BLUE',['#2f6fd0','#1f4f9c','#6fa0ea','#10224a']],['GREEN',['#3f9a4a','#2a6e33','#74c47e','#12301a']],
   ['YELLOW',['#f2c230','#b8900f','#ffe27a','#4a3a08']],['BLACK',['#34363e','#1d1f25','#5b606b','#0c0d10']],['WHITE',['#e9eaee','#aeb2bc','#ffffff','#3a3c44']],
@@ -865,6 +866,7 @@ function drawTitle(){
   const sy=by+122;starIcon(W/2-92,sy-4,7,true);
   shadowText(starCount()+'/30      '+completion()+'% complete      '+fmtPlay(),W/2+8,sy,11.5,'rgba(255,255,255,0.9)','center',700);
   if(sv.ended)shadowText('THE EDGE CLEARED',W/2,sy+18,11,'#ffd84a','center',800);
+  shadowText('v'+VERSION,W/2,H-10,10.5,'rgba(255,255,255,0.75)','center',700);
 }
 function drawWorlds(){
   ctx.fillStyle='#0b0d18';ctx.fillRect(0,0,W,H);
