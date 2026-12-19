@@ -14,3 +14,7 @@ Tap to move, tap foes to attack, long-press to examine. Progress autosaves in yo
 - `index.html` — the whole game in one file (this is what GitHub Pages serves).
 - `src/` — source: `data.js` (monsters, items, spells), `sprites.js` (pixel art), `art.js` (tile and town rendering), `engine.js` (game rules), `ui.js` (screens and input), `style.css`, `shell.html`.
 - `build.py` — run `python3 build.py` to rebuild `index.html` from `src/`.
+
+## Also in this repo
+
+- `moonshot/` — Moonshot, a separate hill climb driving game in one file. **Play:** https://bpittman32.github.io/stormhold/moonshot/
