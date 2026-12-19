@@ -121,7 +121,7 @@ function setMap(w,seed){
 }
 
 /* ---------- vehicles, parts, gear, paint ---------- */
-const VERSION='3.1';
+const VERSION='3.2';
 const ECON=1.2;
 const PAINTS=[['RED',['#e2462c','#a82e1b','#f06a4e','#3b1710']],['BLUE',['#2f6fd0','#1f4f9c','#6fa0ea','#10224a']],['GREEN',['#3f9a4a','#2a6e33','#74c47e','#12301a']],
   ['YELLOW',['#f2c230','#b8900f','#ffe27a','#4a3a08']],['BLACK',['#34363e','#1d1f25','#5b606b','#0c0d10']],['WHITE',['#e9eaee','#aeb2bc','#ffffff','#3a3c44']],
@@ -501,7 +501,7 @@ function evUpdate(dt){evT-=dt;armFlash*=Math.exp(-dt*6);const DS=1+0.13*WI,ca=Ma
     if(z.t==='c')continue;
     if(car.x>z.x1){z.done=true;continue;}
     if(evT<=0){if(z.t==='b'){evT=1.9+Math.random()*1.6;const bx=Math.min(car.x+(W-AX)/S+4,z.x1+30);if(bx>car.x+12){const r=0.5+Math.random()*0.35,h=(1.6+r*1.6)*(1+0.3*WI);foes.push({k:'b',x:bx,y:terrain(bx),r,v:-(3+Math.random()*2),rot:0,hop:Math.random()*6,hp:h,mhp:h,yo:0});}}
-      else{evT=1.3+Math.random()*1.1;meteors.push({x:car.x+5+car.vx*1.2+(Math.random()-0.35)*9,t:0,T:1.5,hp:3+WI*0.5});}}}
+      else{evT=(1.3+Math.random()*1.1)*(WD.g<5?1.7:1);meteors.push({x:car.x+5+car.vx*1.2+(Math.random()-0.35)*9,t:0,T:1.5,hp:3+WI*0.5});}}}
   // guns
   {const mts=sv.mounts[V.id];for(let s=0;s<mts.length;s++){const k=mts[s],G=gunAim[s];G.k*=Math.exp(-dt*12);if(!k)continue;G.cd-=dt;const l=sv.guns[k];if(l<=0)continue;
     const mp=mountPos(V,s),gx=car.x+ca*mp[0]-sa*(mp[1]+0.2),gy=car.y+sa*mp[0]+ca*(mp[1]+0.2),rng=k==='mg'?12+l:k==='cannon'?18+2*l:k==='flak'?20+2*l:6.5+0.7*l;
@@ -522,7 +522,7 @@ function evUpdate(dt){evT-=dt;armFlash*=Math.exp(-dt*6);const DS=1+0.13*WI,ca=Ma
     if(f.k==='m'||f.k==='b'||f.k==='z')for(const r of rivals){if(r.out||r.done||r.air||Math.abs(f.x-r.x)>(f.k==='b'?f.r+1:1.25))continue;const nr=Math.abs(r.x-car.x)<40;
       if(f.k==='z'){if(r.v>5.5)r.v*=0.97;else{r.v*=0.5;r.arm-=4*DS;}evBurst(f.x,f.y+0.8,[120,170,90],8,6);}
       else if(f.k==='b'){r.v*=0.5;r.arm-=5*DS;evBurst(f.x,f.y+f.r,hx(BCOL[WI][0]),12,8);if(nr)noiseBurst(0.25,'lowpass',520,0.15);}
-      else{r.arm-=14*DS;r.air=true;r.vx=r.v*0.6;r.vy=3;r.pvy=null;rings.push({x:f.x,y:f.y+0.3,t:0,c:'255,150,90'});evBurst(f.x,f.y+0.2,[255,170,70],14,9);if(nr)noiseBurst(0.35,'lowpass',320,0.22);}
+      else{r.arm-=14*DS;r.air=true;r.vx=r.v*0.6;r.vy=3*clamp(WD.g/9.8,0.25,1);r.pvy=null;rings.push({x:f.x,y:f.y+0.3,t:0,c:'255,150,90'});evBurst(f.x,f.y+0.2,[255,170,70],14,9);if(nr)noiseBurst(0.35,'lowpass',320,0.22);}
       gone=true;break;}
     if(gone){}
     else if(f.k==='z'){{const T=nearV(f.x,25)||PV;f.x+=f.v*dt*(T.x>f.x?1:-1);}f.y=terrain(f.x);f.ph+=dt*6;
@@ -534,7 +534,7 @@ function evUpdate(dt){evT-=dt;armFlash*=Math.exp(-dt*6);const DS=1+0.13*WI,ca=Ma
     else if(f.k==='d'){f.life+=dt;f.ph+=dt*3;const T=f.tg&&!f.tg.out&&!f.tg.done?f.tg:PV,tvx=T.p?T.vx:T.vx2,tx=T.x+f.ox,ty=Math.max(terrain(tx),T.y-1)+f.oy+Math.sin(f.ph)*0.5;f.x+=(tx-f.x)*Math.min(1,dt*1.6)+tvx*dt;f.y+=(ty-f.y)*Math.min(1,dt*2);
       if(f.life>9){f.y+=dt*7;if(f.life>11)gone=true;}else{f.cd-=dt;if(f.cd<=0&&f.life>1.2){f.cd=1.8-Math.min(0.6,WI*0.06);bolt(f.x,f.y-0.2,T.p?T:{x:T.x,y:T.y,vx:tvx});}}}
     else if(f.k==='t'){const T=nearV(f.x,20),A=T||PV;f.a=Math.atan2(A.y-(f.y+0.9),A.x-f.x);f.cd-=dt;if(T&&f.cd<=0){f.cd=1.5-Math.min(0.5,WI*0.05);bolt(f.x+Math.cos(f.a)*0.9,f.y+0.9+Math.sin(f.a)*0.9,T.p?T:{x:T.x,y:T.y,vx:T.vx2});}}
-    else if(Math.abs(dx)<1.2&&car.y-f.y<2.3){rings.push({x:f.x,y:f.y+0.3,t:0,c:'255,150,90'});evBurst(f.x,f.y+0.2,[255,170,70],16,10);noiseBurst(0.4,'lowpass',320,0.35);car.vy+=3.2;car.w+=(Math.random()-0.5)*1.6;hurt(14*DS,'Blown up by a mine');gone=true;}
+    else if(Math.abs(dx)<1.2&&car.y-f.y<2.3){rings.push({x:f.x,y:f.y+0.3,t:0,c:'255,150,90'});evBurst(f.x,f.y+0.2,[255,170,70],16,10);noiseBurst(0.4,'lowpass',320,0.35);{const gk=clamp(WD.g/9.8,0.25,1);car.vy+=3.2*gk;car.w+=(Math.random()-0.5)*1.6*gk;}hurt(14*DS,'Blown up by a mine');gone=true;}
     if(!gone&&f.k!=='d'&&dx<-AX/S-6)gone=true;
     if(gone)foes.splice(i,1);}
   for(let i=bolts.length-1;i>=0;i--){const b=bolts[i];b.t+=dt;b.x+=b.vx*dt;b.y+=b.vy*dt;let gone=b.t>3||b.y<terrain(b.x);
@@ -551,10 +551,10 @@ function evUpdate(dt){evT-=dt;armFlash*=Math.exp(-dt*6);const DS=1+0.13*WI,ca=Ma
   for(let i=meteors.length-1;i>=0;i--){const m=meteors[i];m.t+=dt;if(m.t<m.T)continue;const gy=terrain(m.x),d=Math.abs(car.x-m.x);
     rings.push({x:m.x,y:gy+0.3,t:0,c:WI===6?'190,235,255':'255,170,90'});evBurst(m.x,gy+0.2,WI===6?[200,235,255]:[255,170,70],10,9);evBurst(m.x,gy+0.2,[110,100,96],8,7);
     noiseBurst(0.45,'lowpass',380,d<14?0.32:0.1);shake=Math.max(shake,d<3?1:d<9?0.45:0.12);
-    if(d<2.8&&car.y-gy<4&&invT<=0){car.vy+=2.5+WD.g*0.25;car.vx+=(car.x>=m.x?1:-1)*3;car.w+=(car.x>=m.x?-1:1)*0.9;fuel=Math.max(1,fuel-6);floater('HIT!',car.x,car.y+2.2,'#ff8a6a');flash=0.6;hurt(12*DS,'Flattened by a meteor');}
+    if(d<2.8&&car.y-gy<4&&invT<=0){{const gk=clamp(WD.g/9.8,0.25,1);car.vy+=(2.5+WD.g*0.25)*gk;car.vx+=(car.x>=m.x?1:-1)*3*gk;car.w+=(car.x>=m.x?-1:1)*0.9*gk;}fuel=Math.max(1,fuel-6);floater('HIT!',car.x,car.y+2.2,'#ff8a6a');flash=0.6;hurt(12*DS,'Flattened by a meteor');}
     else if(d<6){coins+=2;floater('CLOSE CALL  +2',car.x,car.y+2.2,'#9df0b4');}
     for(const f of foes)if(Math.abs(f.x-m.x)<3&&f.k!=='d')dmgFoe(f,20);
-    for(const r of rivals)if(!r.done&&!r.out&&!r.air&&Math.abs(r.x-m.x)<2.8){r.arm-=12*DS;r.air=true;r.vx=r.v*0.5;r.vy=2.5+WD.g*0.25;r.pvy=null;}
+    for(const r of rivals)if(!r.done&&!r.out&&!r.air&&Math.abs(r.x-m.x)<2.8){r.arm-=12*DS;r.air=true;r.vx=r.v*0.5;r.vy=(2.5+WD.g*0.25)*clamp(WD.g/9.8,0.25,1);r.pvy=null;}
     meteors.splice(i,1);}
   if(chase){const c=chase,z=c.z;
     if(c.out){c.fadeT+=dt;c.x+=c.v*Math.exp(-c.fadeT*1.5)*dt;if(c.fadeT>2.5)chase=null;}
