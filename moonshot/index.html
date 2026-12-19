@@ -53,13 +53,13 @@ const WORLDS=[
  {n:'BACKROADS',sub:'Where every climb starts',len:1000,g:9.8,grip:1,drag:0.02,atm:1,star:0,dark:0.3,d:0.82,a:[5,2.5,0.4],gap:240,f:0,m:1,par:64,tip:'Learn the throttle'},
  {n:'HIGH COUNTRY',sub:'Above the snow line. Watch the ice.',len:1200,g:9.8,grip:1,drag:0.02,atm:1,star:0,dark:0,d:0.86,a:[5,2.5,0.4],gap:240,f:F_ICE,m:1.2,par:76,tip:'Ice patches'},
  {n:'THIN AIR',sub:'Engines lose power up here',len:1300,g:7.2,grip:1,drag:0.015,atm:1,star:0.9,dark:0.6,d:0.9,a:[5,2.5,0.4],gap:300,f:F_RAMP,m:1.4,par:100,thin:1,tip:'Bring a Turbo'},
- {n:'THE MOON',sub:'Low gravity. Long jumps.',len:1500,g:2.6,grip:1,drag:0,atm:0,star:1,dark:1,d:0.92,a:[7.5,1.1,0.08],gap:360,f:F_CRATER,m:1.6,par:118,tip:'Low gravity'},
- {n:'MARS',sub:'Gravity 38% of Earth',len:1600,g:3.71,grip:1,drag:0.005,atm:1,star:0.1,dark:0.15,d:0.95,a:[7.5,1.1,0.08],gap:480,f:F_MESA,m:1.8,par:102,tip:'Mesas to climb'},
- {n:'IO',sub:'Lava drains your tank',len:1700,g:3.2,grip:1,drag:0,atm:0,star:0.9,dark:0.8,d:0.98,a:[6,2,0.3],gap:480,f:F_LAVA,m:2,par:118,tip:'Lava. Bring a Heat Shield'},
- {n:'EUROPA',sub:'Ice all the way down. Watch the geysers.',len:1800,g:2.5,grip:0.4,drag:0,atm:0,star:1,dark:1,d:1.0,a:[6.5,1.3,0.05],gap:560,f:F_GEYSER,m:2.2,par:98,tip:'Ice. Bring Studs'},
+ {n:'THE MOON',sub:'Low gravity. Long jumps.',len:1500,g:2.6,grip:1,drag:0,atm:0,star:1,dark:1,d:0.92,a:[7.5,1.1,0.08],gap:340,f:F_CRATER,m:1.6,par:118,tip:'Low gravity'},
+ {n:'MARS',sub:'Gravity 38% of Earth',len:1600,g:3.71,grip:1,drag:0.005,atm:1,star:0.1,dark:0.15,d:0.95,a:[7.5,1.1,0.08],gap:420,f:F_MESA,m:1.8,par:102,tip:'Mesas to climb'},
+ {n:'IO',sub:'Lava drains your tank',len:1700,g:3.2,grip:1,drag:0,atm:0,star:0.9,dark:0.8,d:0.98,a:[6,2,0.3],gap:400,f:F_LAVA,m:2,par:118,tip:'Lava. Bring a Heat Shield'},
+ {n:'EUROPA',sub:'Ice all the way down. Watch the geysers.',len:1800,g:2.5,grip:0.4,drag:0,atm:0,star:1,dark:1,d:1.0,a:[6.5,1.3,0.05],gap:460,f:F_GEYSER,m:2.2,par:98,tip:'Ice. Bring Studs'},
  {n:'TITAN',sub:'Thick air slows everything',len:1900,g:3.0,grip:1,drag:0.22,atm:1,star:0,dark:0.35,d:1.06,a:[8.5,0.6,0.05],gap:400,f:0,m:2.4,par:124,tip:'Drag. Bring an Aero Kit'},
  {n:'PLUTO',sub:'Off the edge of the map',len:2000,g:2.2,grip:0.9,drag:0,atm:0,star:1,dark:1,d:1.08,a:[8,1.2,0.1],gap:400,f:F_CRATER,m:2.6,par:135,tip:'Steep. Bring Tires'},
- {n:'THE EDGE',sub:'Everything at once. No mercy.',len:3000,g:2.4,grip:0.85,drag:0,atm:0,star:1,dark:1,d:1.2,a:[8,1.5,0.15],gap:700,f:0,m:3,par:190,tip:'Bring everything'}];
+ {n:'THE EDGE',sub:'Everything at once. No mercy.',len:3000,g:2.4,grip:0.85,drag:0,atm:0,star:1,dark:1,d:1.2,a:[8,1.5,0.15],gap:600,f:0,m:3,par:190,tip:'Bring everything'}];
 let WD=WORLDS[0];
 const PAL={
   skyTop:[[52,44,110],[58,112,190],[8,12,40],[0,0,0],[104,78,72],[10,8,20],[2,4,12],[150,95,30],[0,0,4],[8,2,22]],
@@ -121,8 +121,8 @@ function setMap(w,seed){
 }
 
 /* ---------- vehicles, parts, gear, paint ---------- */
-const VERSION='4.0';
-let ECON=3;
+const VERSION='4.1';
+let ECON=1.2;
 const PAINTS=[['RED',['#e2462c','#a82e1b','#f06a4e','#3b1710']],['BLUE',['#2f6fd0','#1f4f9c','#6fa0ea','#10224a']],['GREEN',['#3f9a4a','#2a6e33','#74c47e','#12301a']],
   ['YELLOW',['#f2c230','#b8900f','#ffe27a','#4a3a08']],['BLACK',['#34363e','#1d1f25','#5b606b','#0c0d10']],['WHITE',['#e9eaee','#aeb2bc','#ffffff','#3a3c44']],
   ['PURPLE',['#8a4fd0','#5f329a','#b48cf0','#24123f']],['ORANGE',['#f2861f','#b85c0c','#ffb264','#40200a']],['VETERAN',['#aab4c4','#6f7a8c','#dfe6f2','#2a3040']],['GOLD',['#e3b93e','#a37a14','#fff0a8','#40300a']]];
@@ -169,7 +169,7 @@ for(const v of VEH){sv.parts[v.id]={engine:0,tires:0,shocks:0,tank:0,gyro:0};sv.
 for(const g of GEAR)sv.gear[g[0]]=0;
 sv.place=[0,0,0,0,0,0,0,0,0,0];
 const GUNS=[['mg','MACHINE GUN','Fast. Zombies, drones',500],['cannon','CANNON','Splash. Rocks, turrets',1400],['flak','FLAK','Anti-air. Drones, meteors',1100],['tesla','TESLA COIL','Zaps packs and clingers',2200]];
-const PMAX={pickup:4,buggy:5,rally:6,monster:7,rover:8,track:9,drag:10,crawler:10};
+const PMAX={pickup:10,buggy:10,rally:10,monster:10,rover:10,track:10,drag:10,crawler:10};
 const SLOTS={pickup:1,buggy:1,rally:2,monster:2,rover:2,track:3,drag:2,crawler:3};
 const gunCost=(i,l)=>r10(ECON*GUNS[i][3]*Math.pow(1.75,l)),armorCost=l=>r10(ECON*[400,1000,2200,4500,8000][l]);
 sv.guns={mg:1,cannon:0,flak:0,tesla:0};sv.armor=0;sv.mounts={};for(const v of VEH){sv.mounts[v.id]=[];for(let i=0;i<SLOTS[v.id];i++)sv.mounts[v.id].push(i?'':'mg');}
@@ -439,7 +439,7 @@ function step(dt){
     airborne=false;airRot=0;airTime=0;
   }
   if(state==='play'){
-    fuel=Math.max(0,fuel-((inp.g||inp.b)&&hasFuel?6.4:0.6)*V.burn*dt);
+    fuel=Math.max(0,fuel-((inp.g||inp.b)&&hasFuel?6.4*(0.5+0.5*clamp(Math.abs(car.vx)/16,0,1)):0.6)*V.burn*dt);
     if(fuel<=0&&Math.hypot(car.vx,car.vy)<0.5){stallT+=dt;if(stallT>1.6){reason='Out of fuel';endRun(false);}}else stallT=0;
   }
 }
@@ -487,7 +487,7 @@ function rivPhys(r,dt){const c=r.c,V=r.v0,P=r.p,G=r.gear,g=WD.g,LMAX=V.LMAX,TRAV
   c.vx+=fx*dt;c.vy+=fy*dt;c.w+=tq/V.I*dt;const dr=WD.drag*(WD.drag>0.1?1-0.16*(G.aero||0):1);c.vx*=1-dr*dt;c.vy*=1-dr*dt;c.w*=1-dr*1.5*dt;
   c.x+=c.vx*dt;c.y+=c.vy*dt;c.a+=c.w*dt;r.airF=grounded===0&&!hit;r.inv-=dt;r.bt-=dt;
   if(!r.out&&!r.done&&r.nb>0&&r.bt<=0&&grounded&&sl0>0.16&&c.vx<11&&c.x>r.bx+220){r.nb--;r.bt=1.6+0.15*(G.rocket||0);r.bx=c.x;}
-  if(!r.out&&!r.done){r.fuel=Math.max(0,r.fuel-((gas||brk)&&hasFuel?6.4:0.6)*V.burn*dt);if(lv)r.fuel=Math.max(0,r.fuel-40*(1-0.18*(G.heat||0))*dt);
+  if(!r.out&&!r.done){r.fuel=Math.max(0,r.fuel-((gas||brk)&&hasFuel?6.4*(0.5+0.5*clamp(Math.abs(c.vx)/16,0,1)):0.6)*V.burn*dt);if(lv)r.fuel=Math.max(0,r.fuel-40*(1-0.18*(G.heat||0))*dt);
     for(let i=0;i<FUELX.length;i++){const x=FUELX[i];if(x>c.x+2)break;if(x<c.x-2||r.gf.has(i))continue;r.gf.add(i);r.fuel=r.fmax;}
     if(c.x>r.px+1.5){r.px=c.x;r.st=0;}else{r.st+=dt;if(r.st>9){r.arm=0;r.why=r.fuel<=0?'ran dry':'got stuck';}}}}
 function evReset(){draftT=0;foes=[];bolts=[];fx=[];cling=[];spawnT=2;lastStatic=0;armorMax=100*(1+0.25*sv.armor);armor=armorMax;armFlash=0;gunAim=[0,1,2].map(()=>({a:0.12,k:0,cd:Math.random()*0.4}));gotRep=new Set();REPX=[];for(let x=330+hs(95)*80;x<WD.len-150;x+=400+hs(96+REPX.length)*120)REPX.push(x);EVZ=[];meteors=[];chase=null;evT=0;alertT=9;place=1;rivals=[];
